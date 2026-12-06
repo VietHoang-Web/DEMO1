@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Điều Khiển">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Điều Khiển Máy</title>
+<style>
+:root{--bg:#0b1220;--the:#152033;--vien:#24324a;--chu:#e6edf7;--phu:#8fa0b8;--xanh:#38bdf8;--do:#f43f5e;--vang:#facc15;--la:#4ade80}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--chu);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin-inline:auto}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tt{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--the);color:var(--phu);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tt i{width:8px;height:8px;border-radius:50%;background:var(--phu);display:inline-block}
+.tt.ok i{background:var(--la)}.tt.loi i{background:var(--do)}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:14px;margin-bottom:12px}
+.ten{font-size:13px;color:var(--phu);margin:0 0 10px}
+.luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:inherit;color:var(--chu);background:#0f1a2b;border:1px solid var(--vien);border-radius:12px;min-height:52px;font-weight:600;font-size:15px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97);background:#1b2a42}
+button.do{color:var(--do)}button.vang{color:var(--vang)}button.xanh{color:var(--xanh)}
+.mau{display:flex;flex-wrap:wrap;gap:10px}
+.mau button{width:44px;min-height:44px;height:44px;border-radius:50%;padding:0;border:2px solid #0008}
+.thanh{display:flex;align-items:center;gap:10px}
+.thanh button{width:52px;flex:none}
+.thanh input{flex:1;accent-color:var(--xanh);height:32px}
+.so{min-width:44px;text-align:right;font-variant-numeric:tabular-nums;color:var(--phu);font-size:14px}
+#nk{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--phu);white-space:pre-wrap;max-height:200px;overflow:auto;margin:0}
+#nk b{color:var(--chu);font-weight:600}
+.nhap input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid var(--vien);background:#0f1a2b;color:var(--chu);margin:6px 0 10px}
+.loi-nhap{color:var(--do);font-size:13px;min-height:18px;margin:0 0 6px}
+.mo{color:var(--phu);font-size:13px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="dau"><h1>Điều Khiển Máy</h1><span class="tt" id="tt"><i></i><span>Đang kết nối…</span></span></div>
+
+<div class="the nhap" id="khung-ma" hidden>
+  <p class="ten">Nhập mã kết nối (có trong file MA_DIEN_THOAI.txt trên máy tính)</p>
+  <input id="o-ma" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dkm…">
+  <p class="loi-nhap" id="loi-ma"></p>
+  <button class="xanh" style="width:100%" id="luu-ma">Kết nối</button>
+</div>
+
+<div id="bang">
+<div class="the">
+  <p class="ten">Đèn bàn phím</p>
+  <div class="luoi">
+    <button class="vang" data-l="bat_den_phim">Bật đèn</button>
+    <button data-l="tat_den_phim">Tắt đèn</button>
+  </div>
+  <p class="ten" style="margin-top:14px">Màu bàn phím</p>
+  <div class="mau" id="mau"></div>
+</div>
+
+<div class="the">
+  <p class="ten">Âm lượng</p>
+  <div class="thanh">
+    <button data-l="am_luong -10">−</button>
+    <input type="range" min="0" max="100" step="5" value="50" id="loa">
+    <button data-l="am_luong +10">+</button>
+    <span class="so" id="so-loa">50%</span>
+  </div>
+  <div class="luoi" style="margin-top:10px">
+    <button class="do" data-l="tat_tieng">Tắt tiếng</button>
+    <button class="xanh" data-l="bat_tieng">Bật tiếng</button>
+  </div>
+</div>
+
+<div class="the">
+  <p class="ten">Độ sáng màn hình</p>
+  <div class="thanh">
+    <button data-l="do_sang -10">−</button>
+    <input type="range" min="0" max="100" step="5" value="70" id="sang">
+    <button data-l="do_sang +10">+</button>
+    <span class="so" id="so-sang">70%</span>
+  </div>
+</div>
+
+<div class="the">
+  <p class="ten">Nguồn</p>
+  <div class="luoi">
+    <button class="xanh" data-l="khoa_may">Khoá máy</button>
+    <button class="xanh" data-l="tat_man_hinh">Tắt màn hình</button>
+    <button class="xanh" data-l="ngu" data-hoi="Cho máy tính ngủ? Khi máy ngủ sẽ không nhận lệnh nữa.">Cho máy ngủ</button>
+    <button class="do" data-l="tat_may 60" data-hoi="Tắt máy tính sau 60 giây?">Tắt máy</button>
+    <button class="vang" data-l="khoi_dong_lai 60" data-hoi="Khởi động lại máy tính sau 60 giây?">Khởi động lại</button>
+    <button data-l="huy_tat_may">Huỷ tắt máy</button>
+  </div>
+</div>
+
+<div class="the">
+  <div class="dau" style="margin:0 0 8px"><p class="ten" style="margin:0">Máy tính trả lời</p>
+    <button data-l="trang_thai" style="min-height:36px;padding:0 12px;font-size:13px">Xem trạng thái</button></div>
+  <pre id="nk"></pre>
+</div>
+<p class="mo">Bấm nút Chia sẻ trong Safari rồi chọn "Thêm vào MH chính" để dùng như một app.</p>
+</div>
+
+<script>
+{
+const MAU=[["do","#ff0000"],["cam","#ff6400"],["vang","#ffc800"],["xanh_la","#00ff00"],["ngoc","#00ffc8"],["xanh","#0050ff"],["tim","#a000ff"],["hong","#ff2896"],["trang","#ffffff"]];
+const $=id=>document.getElementById(id);
+$("mau").innerHTML=MAU.map(([t,m])=>`<button aria-label="${t}" data-l="mau_ban_phim ${t}" style="background:${m}"></button>`).join("");
+
+let ma="";
+const h=new URLSearchParams(location.hash.slice(1)).get("ma");
+try{ma=h||localStorage.getItem("dkm_ma")||"";}catch(e){ma=h||"";}
+const hopLe=m=>/^[a-z0-9_-]{16,64}$/.test(m);
+let es=null,cho=null;
+
+function ghi(chu,dam){
+  const t=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const d=document.createElement("div");
+  const b=document.createElement(dam?"b":"span");b.textContent=t+"  "+chu;d.appendChild(b);
+  $("nk").prepend(d);
+  while($("nk").childNodes.length>40)$("nk").lastChild.remove();
+}
+function trangThai(lop,chu){$("tt").className="tt "+lop;$("tt").lastChild.textContent=chu;}
+
+function ketNoi(){
+  if(es)es.close();
+  trangThai("","Đang kết nối…");
+  es=new EventSource(`https://ntfy.sh/${ma}-kq/sse`);
+  es.onopen=()=>trangThai("ok","Sẵn sàng");
+  es.onerror=()=>trangThai("loi","Mất mạng, thử lại…");
+  es.onmessage=e=>{
+    try{const d=JSON.parse(e.data);if(d.event==="message"){
+      clearTimeout(cho);trangThai("ok","Máy tính đã nhận");ghi(d.message,true);
+      const s=/Âm lượng:\s*(\d+)/.exec(d.message);if(s){$("loa").value=s[1];$("so-loa").textContent=s[1]+"%";}
+      const g=/Độ sáng màn hình:\s*(\d+)/.exec(d.message);if(g){$("sang").value=g[1];$("so-sang").textContent=g[1]+"%";}
+    }}catch(x){}
+  };
+}
+
+async function gui(lenh){
+  if(!hopLe(ma)){$("khung-ma").hidden=false;return;}
+  ghi("Gửi: "+lenh);
+  try{
+    const r=await fetch(`https://ntfy.sh/${ma}`,{method:"POST",body:lenh});
+    if(!r.ok)throw new Error(r.status);
+    trangThai("ok","Đã gửi, chờ máy tính…");
+    clearTimeout(cho);
+    cho=setTimeout(()=>{trangThai("loi","Máy tính chưa trả lời");ghi("Máy tính chưa trả lời. Máy có thể đang tắt, đang ngủ, hoặc app chưa chạy.",true);},12000);
+  }catch(e){trangThai("loi","Không gửi được");ghi("Không gửi được – kiểm tra mạng điện thoại.",true);}
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-l]");if(!b)return;
+  if(b.dataset.hoi&&!confirm(b.dataset.hoi))return;
+  gui(b.dataset.l);
+});
+for(const [id,lenh] of [["loa","am_luong"],["sang","do_sang"]]){
+  const o=$(id);
+  o.addEventListener("input",()=>$("so-"+id).textContent=o.value+"%");
+  o.addEventListener("change",()=>gui(`${lenh} ${o.value}`));
+}
+
+function batDau(){
+  $("khung-ma").hidden=true;
+  try{localStorage.setItem("dkm_ma",ma);}catch(e){}
+  if(!location.hash.includes(ma))history.replaceState(null,"","#ma="+ma);
+  ketNoi();
+  setTimeout(()=>gui("trang_thai"),800);
+}
+$("luu-ma").addEventListener("click",()=>{
+  const m=$("o-ma").value.trim().toLowerCase();
+  if(!hopLe(m)){$("loi-ma").textContent="Mã chưa đúng. Mã gồm chữ thường và số, bắt đầu bằng dkm.";return;}
+  ma=m;batDau();
+});
+$("o-ma").addEventListener("input",()=>$("loi-ma").textContent="");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&hopLe(ma)&&(!es||es.readyState===2))ketNoi();});
+
+if(hopLe(ma))batDau();else{$("khung-ma").hidden=false;trangThai("loi","Chưa có mã");}
+}
+</script>
+</body>
+</html>
