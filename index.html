@@ -7,46 +7,112 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Điều Khiển">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0c0505">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Điều Khiển Máy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--the:#152033;--vien:#24324a;--chu:#e6edf7;--phu:#8fa0b8;--xanh:#38bdf8;--do:#f43f5e;--vang:#facc15;--la:#4ade80}
+/* VOICE: bảng điều khiển của bộ giáp – gọn, sáng kim loại, nghiêm.
+   IDEA: màn HUD trong mũ giáp Iron Man.  PICTURE: lò phản ứng hồ quang xoay ở đầu trang, nhịp theo trạng thái máy.
+   COLOUR: nền đỏ thẫm gần đen, vàng kim là chủ đạo, đỏ giáp làm điểm nhấn, lõi trắng ngà.
+   TYPE: Chakra Petch (có dấu tiếng Việt) cho tiêu đề và nút; chữ thường hệ thống.  LAYOUT: một cột, khung có góc ngắm. */
+:root{--bg:#0c0505;--the:#1a0b09;--the2:#230f0b;--vien:#5a3a1c;--chu:#f6e7c9;--phu:#c49a62;--vang:#f2b134;--vang2:#ffd978;--do:#e5372a;--la:#f2b134;--xanh:#ffd978;--hud:"Chakra Petch",-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--chu);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin-inline:auto}
-h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
-.dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.tt{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--the);color:var(--phu);display:flex;align-items:center;gap:6px;white-space:nowrap}
-.tt i{width:8px;height:8px;border-radius:50%;background:var(--phu);display:inline-block}
-.tt.ok i{background:var(--la)}.tt.loi i{background:var(--do)}
-.the{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:14px;margin-bottom:12px}
-.ten{font-size:13px;color:var(--phu);margin:0 0 10px}
+body{margin:0;color:var(--chu);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 60% at 50% -10%,#4a0d08 0%,transparent 60%),
+   repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 34px),var(--bg);
+  padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin-inline:auto;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font:700 21px/1.1 var(--hud);margin:0;letter-spacing:2px;text-transform:uppercase;color:var(--vang2);text-shadow:0 0 12px #f2b13466}
+.hud{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:14px;margin:0 0 14px;padding:12px 4px 4px}
+.lo{width:132px;height:132px;filter:drop-shadow(0 0 14px #f2b13455)}
+.lo .v1{transform-origin:100px 100px;animation:xoay 22s linear infinite}
+.lo .v2{transform-origin:100px 100px;animation:xoay 9s linear infinite reverse}
+.lo .v3{transform-origin:100px 100px;animation:xoay 5s linear infinite}
+.lo .loi-lo{transform-origin:100px 100px;animation:nhip 2.6s ease-in-out infinite}
+.hud[data-ban="1"] .v2{animation-duration:2.2s}.hud[data-ban="1"] .v3{animation-duration:1.1s}.hud[data-ban="1"] .loi-lo{animation-duration:.8s}
+.hud[data-tt="loi"] .loi-lo circle{fill:#e5372a}.hud[data-tt="loi"] .v3,.hud[data-tt="loi"] .v2{stroke:#e5372a}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@keyframes nhip{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+.hud-chu{display:grid;gap:6px;min-width:0}
+.dongho{font:600 30px/1 var(--hud);letter-spacing:1px;color:var(--chu);font-variant-numeric:tabular-nums}
+.ngay{font:500 12px var(--hud);letter-spacing:2px;color:var(--phu);text-transform:uppercase}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tt{font:600 12px var(--hud);letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border:1px solid var(--vien);background:#0008;color:var(--phu);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;justify-self:start;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.tt i{width:8px;height:8px;border-radius:50%;background:var(--phu);display:inline-block;box-shadow:0 0 8px currentColor}
+.tt.ok{color:var(--vang2)}.tt.ok i{background:var(--vang)}.tt.loi{color:#ff8a7e}.tt.loi i{background:var(--do)}
+.the{position:relative;background:linear-gradient(180deg,var(--the2),var(--the));border:1px solid #3a2414;padding:14px;margin-bottom:12px;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.the::before,.the::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--vang);pointer-events:none;opacity:.85}
+.the::before{top:6px;right:6px;border-left:0;border-bottom:0}.the::after{bottom:6px;left:6px;border-right:0;border-top:0}
+.ten{font:600 12px var(--hud);letter-spacing:2px;text-transform:uppercase;color:var(--vang);margin:0 0 10px}
 .luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{font:inherit;color:var(--chu);background:#0f1a2b;border:1px solid var(--vien);border-radius:12px;min-height:52px;font-weight:600;font-size:15px;cursor:pointer;touch-action:manipulation}
-button:active{transform:scale(.97);background:#1b2a42}
-button.do{color:var(--do)}button.vang{color:var(--vang)}button.xanh{color:var(--xanh)}
+button{font:600 15px var(--hud);letter-spacing:.5px;color:var(--chu);background:#120706;border:1px solid var(--vien);min-height:52px;cursor:pointer;touch-action:manipulation;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .15s,box-shadow .15s,border-color .15s}
+button:active{transform:scale(.97);background:#3a1408;border-color:var(--vang);box-shadow:inset 0 0 18px #f2b13455}
+button.do{color:#ff6a5c}button.vang{color:var(--vang2)}button.xanh{color:var(--vang)}
+#ss-chay,#cc-chay,#luu-ma{background:linear-gradient(180deg,#f2b134,#c97f12);color:#1a0703;border-color:#ffd978;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+#ss-chay:active,#cc-chay:active{background:#ffd978}
 .mau{display:flex;flex-wrap:wrap;gap:10px}
-.mau button{width:44px;min-height:44px;height:44px;border-radius:50%;padding:0;border:2px solid #0008}
+.mau button{width:44px;min-height:44px;height:44px;border-radius:50%;padding:0;border:2px solid #000a;clip-path:none;box-shadow:0 0 0 1px var(--vien)}
 .thanh{display:flex;align-items:center;gap:10px}
 .thanh button{width:52px;flex:none}
-.thanh input{flex:1;accent-color:var(--xanh);height:32px}
-.so{min-width:44px;text-align:right;font-variant-numeric:tabular-nums;color:var(--phu);font-size:14px}
+.thanh input{flex:1;accent-color:var(--vang);height:32px}
+.so{min-width:44px;text-align:right;font:600 15px var(--hud);font-variant-numeric:tabular-nums;color:var(--vang2)}
 #nk{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--phu);white-space:pre-wrap;max-height:200px;overflow:auto;margin:0}
 #nk b{color:var(--chu);font-weight:600}
-.nhap input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid var(--vien);background:#0f1a2b;color:var(--chu);margin:6px 0 10px}
-.loi-nhap{color:var(--do);font-size:13px;min-height:18px;margin:0 0 6px}
+.nhap input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--vien);background:#0b0403;color:var(--chu);margin:6px 0 10px;border-radius:0}
+.nhap input:focus,.nhap textarea:focus,.nhap select:focus{outline:none;border-color:var(--vang);box-shadow:0 0 0 2px #f2b13433}
+.loi-nhap{color:#ff6a5c;font-size:13px;min-height:18px;margin:0 0 6px}
 .mo{color:var(--phu);font-size:13px;margin:8px 0 0}
+.may-tt{font:14px/1.6 -apple-system,"Segoe UI",sans-serif;color:var(--chu);white-space:pre-wrap;margin:0;background:#0b0403;padding:12px;border:1px solid var(--vien);border-left:3px solid var(--vang)}
+.may-tt.tat{color:#ff8a7e;border-left-color:var(--do)}
+.nhap textarea,.nhap select{width:100%;font:16px/1.45 -apple-system,"Segoe UI",sans-serif;padding:12px;border:1px solid var(--vien);background:#0b0403;color:var(--chu);margin:6px 0 4px;border-radius:0}
+.nhap textarea{min-height:150px;resize:vertical}
+.nhap select{appearance:none;-webkit-appearance:none;min-height:48px}
+#ss-ten,#cc-ten{font-family:-apple-system,"Segoe UI",sans-serif}
+.so-kt{font-size:12px;color:var(--phu);margin:0 0 6px;text-align:right}
+.dong-chon{display:flex;gap:8px;align-items:center}.dong-chon select{flex:1}.dong-chon button{width:48px;min-height:48px;flex:none}
+.hop{display:flex;align-items:center;gap:10px;font-size:15px;margin:10px 0 4px;min-height:44px}
+.hop input{width:22px;height:22px;accent-color:var(--do)}
 </style>
 </head>
 <body>
-<div class="dau"><h1>Điều Khiển Máy</h1><span class="tt" id="tt"><i></i><span>Đang kết nối…</span></span></div>
+<div class="hud" id="hud" data-tt="">
+  <svg class="lo" viewBox="0 0 200 200" role="img" aria-label="Lò phản ứng – trạng thái kết nối">
+    <defs><radialGradient id="loi" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#ffd978"/><stop offset="1" stop-color="#f2b134" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="#3a2414" stroke-width="2"/>
+    <g class="v1"><circle cx="100" cy="100" r="88" fill="none" stroke="#f2b134" stroke-width="3" stroke-dasharray="2 7" opacity=".8"/>
+      <path d="M100 6 l5 9 h-10z M100 194 l5 -9 h-10z M6 100 l9 5 v-10z M194 100 l-9 5 v-10z" fill="#ffd978"/></g>
+    <g class="v2" stroke="#e5372a"><circle cx="100" cy="100" r="72" fill="none" stroke-width="7" stroke-dasharray="64 12" opacity=".9"/></g>
+    <g class="v3" stroke="#f2b134"><circle cx="100" cy="100" r="56" fill="none" stroke-width="3" stroke-dasharray="120 40 30 40"/></g>
+    <circle cx="100" cy="100" r="44" fill="#1a0b09" stroke="#5a3a1c" stroke-width="2"/>
+    <path d="M100 66 L129 117 H71 Z" fill="none" stroke="#ffd978" stroke-width="3" opacity=".75"/>
+    <g class="loi-lo"><circle cx="100" cy="100" r="30" fill="url(#loi)"/></g>
+  </svg>
+  <div class="hud-chu">
+    <h1>Điều Khiển Máy</h1>
+    <div class="dongho" id="dongho">--:--:--</div>
+    <div class="ngay" id="ngay"></div>
+    <span class="tt" id="tt"><i></i><span>Đang kết nối…</span></span>
+  </div>
+</div>
 
 <div class="the nhap" id="khung-ma" hidden>
   <p class="ten">Nhập mã kết nối (có trong file MA_DIEN_THOAI.txt trên máy tính)</p>
   <input id="o-ma" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dkm…">
   <p class="loi-nhap" id="loi-ma"></p>
   <button class="xanh" style="width:100%" id="luu-ma">Kết nối</button>
+</div>
+
+<div class="the" id="khung-may">
+  <div class="dau" style="margin:0 0 8px"><p class="ten" style="margin:0">Tình trạng máy</p></div>
+  <pre id="may-tt" class="may-tt">Bấm "Kiểm tra máy" để xem máy đang bật hay tắt, có khoá không.</pre>
+  <div class="luoi" style="margin-top:10px">
+    <button class="xanh" id="nut-kiem-tra">Kiểm tra máy</button>
+    <button class="vang" data-l="bat_man_hinh">Bật màn hình</button>
+  </div>
 </div>
 
 <div id="bang">
@@ -96,6 +162,43 @@ button.do{color:var(--do)}button.vang{color:var(--vang)}button.xanh{color:var(--
   </div>
 </div>
 
+<div class="the" id="saysu">
+  <p class="ten">SAY SỬ Studio – tự động làm video</p>
+  <div class="nhap">
+    <input id="ss-ten" placeholder="Tên dự án, ví dụ: Nhà Trần tập 1" autocomplete="off">
+    <textarea id="ss-kb" placeholder="Dán toàn bộ kịch bản, hoặc chỉ dán link Google Docs"></textarea>
+    <p class="so-kt" id="ss-dem">0 ký tự</p>
+    <div class="dong-chon">
+      <select id="ss-model"></select>
+      <button id="ss-tai" type="button" aria-label="Tải lại danh sách model" title="Tải lại danh sách model">↻</button>
+    </div>
+    <select id="ss-cl" hidden></select>
+    <label class="hop"><input type="checkbox" id="ss-tat"> Làm xong thì tự tắt máy (sau 60 giây)</label>
+    <p class="loi-nhap" id="ss-loi"></p>
+  </div>
+  <button class="xanh" id="ss-chay" style="width:100%">Tự động làm tất cả</button>
+  <div class="luoi" style="margin-top:10px">
+    <button data-l="saysu_tinh_trang">Xem tiến độ</button>
+    <button class="do" data-l="saysu_dung" data-hoi="Dừng việc SAY SỬ đang làm? Lần sau gửi cùng tên sẽ làm tiếp phần còn thiếu.">Dừng</button>
+  </div>
+</div>
+
+<div class="the" id="cce">
+  <p class="ten">CAPCUTEDIT – tự động làm video</p>
+  <div class="nhap">
+    <input id="cc-ten" placeholder="Tên dự án, ví dụ: Điện Biên Phủ trên không" autocomplete="off">
+    <textarea id="cc-kb" placeholder="Dán toàn bộ kịch bản, hoặc chỉ dán link Google Docs"></textarea>
+    <p class="so-kt" id="cc-dem">0 ký tự</p>
+    <label class="hop"><input type="checkbox" id="cc-tat"> Làm xong thì tự tắt máy (sau 60 giây)</label>
+    <p class="loi-nhap" id="cc-loi"></p>
+  </div>
+  <button class="xanh" id="cc-chay" style="width:100%">Tự động làm tất cả</button>
+  <div class="luoi" style="margin-top:10px">
+    <button data-l="cce_tinh_trang">Xem tiến độ</button>
+    <button class="do" data-l="cce_dung" data-hoi="Dừng việc CAPCUTEDIT đang làm? Lần sau gửi cùng tên sẽ làm tiếp phần còn thiếu.">Dừng</button>
+  </div>
+</div>
+
 <div class="the">
   <div class="dau" style="margin:0 0 8px"><p class="ten" style="margin:0">Máy tính trả lời</p>
     <button data-l="trang_thai" style="min-height:36px;padding:0 12px;font-size:13px">Xem trạng thái</button></div>
@@ -123,7 +226,11 @@ function ghi(chu,dam){
   $("nk").prepend(d);
   while($("nk").childNodes.length>40)$("nk").lastChild.remove();
 }
-function trangThai(lop,chu){$("tt").className="tt "+lop;$("tt").lastChild.textContent=chu;}
+function trangThai(lop,chu){$("tt").className="tt "+lop;$("tt").lastChild.textContent=chu;$("hud").dataset.tt=lop;
+  $("hud").dataset.ban=/Đã gửi|Đang hỏi|Đang kết nối/.test(chu)?"1":"0";}
+function gioHUD(){const d=new Date();$("dongho").textContent=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  $("ngay").textContent=d.toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});}
+gioHUD();setInterval(gioHUD,1000);
 
 function ketNoi(){
   if(es)es.close();
@@ -133,18 +240,24 @@ function ketNoi(){
   es.onerror=()=>trangThai("loi","Mất mạng, thử lại…");
   es.onmessage=e=>{
     try{const d=JSON.parse(e.data);if(d.event==="message"){
-      clearTimeout(cho);trangThai("ok","Máy tính đã nhận");ghi(d.message,true);
+      clearTimeout(cho);trangThai("ok","Máy tính đã nhận");
+      if(d.message.startsWith("@@MODEL ")){try{dsModel=JSON.parse(d.message.slice(8));luuLS("dkm_models",JSON.stringify(dsModel));veModel();ghi("Đã cập nhật danh sách model ảnh ("+dsModel.length+" model)",true);}catch(x){}return;}
+      if(d.message.startsWith("🖥 MÁY ĐANG BẬT")){clearTimeout(choMay);$("may-tt").className="may-tt";$("may-tt").textContent=d.message;
+        trangThai("ok",d.message.includes("Đang KHOÁ")?"Bật – đang khoá":"Bật – không khoá");}
+      ghi(d.message,true);
       const s=/Âm lượng:\s*(\d+)/.exec(d.message);if(s){$("loa").value=s[1];$("so-loa").textContent=s[1]+"%";}
       const g=/Độ sáng màn hình:\s*(\d+)/.exec(d.message);if(g){$("sang").value=g[1];$("so-sang").textContent=g[1]+"%";}
     }}catch(x){}
   };
 }
 
-async function gui(lenh){
+async function gui(lenh,nhan){
   if(!hopLe(ma)){$("khung-ma").hidden=false;return;}
-  ghi("Gửi: "+lenh);
+  ghi("Gửi: "+(nhan?(nhan.startsWith("CAPCUTEDIT")||nhan==="kiểm tra máy"?nhan:"SAY SỬ – "+nhan):lenh));
   try{
-    const r=await fetch(`https://ntfy.sh/${ma}`,{method:"POST",body:lenh});
+    const dai=new TextEncoder().encode(lenh).length>3500;
+    /* lệnh dài (kịch bản) gửi dạng tệp đính kèm để không bị cắt */
+    const r=await fetch(`https://ntfy.sh/${ma}`,dai?{method:"PUT",body:lenh,headers:{"Filename":"lenh.txt"}}:{method:"POST",body:lenh});
     if(!r.ok)throw new Error(r.status);
     trangThai("ok","Đã gửi, chờ máy tính…");
     clearTimeout(cho);
@@ -163,12 +276,104 @@ for(const [id,lenh] of [["loa","am_luong"],["sang","do_sang"]]){
   o.addEventListener("change",()=>gui(`${lenh} ${o.value}`));
 }
 
+/* ---------- SAY SỬ Studio ---------- */
+const luuLS=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const docLS=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const MODEL_MD=[
+  {id:"gm_tot",nhan:"Gemini Nano Banana 2.1 – chất lượng cao",chat_luong:[]},
+  {id:"gm_tot_batch",nhan:"Gemini Nano Banana 2.1 – BATCH rẻ 50% (chờ tới 24 giờ)",chat_luong:[]},
+  {id:"gm_lite",nhan:"Gemini Nano Banana 2 Lite – ảnh 1K, rẻ nhất",chat_luong:[]},
+  {id:"gm_lite_batch",nhan:"Gemini Nano Banana 2 Lite – BATCH rẻ 50% (chờ tới 24 giờ)",chat_luong:[]}];
+let dsModel=MODEL_MD;
+try{const c=JSON.parse(docLS("dkm_models")||"null");if(Array.isArray(c)&&c.length)dsModel=c;}catch(e){}
+let chon={};try{chon=JSON.parse(docLS("dkm_ss")||"{}")||{};}catch(e){}
+function themOpt(sel,id,nhan){const o=document.createElement("option");o.value=id;o.textContent=nhan;sel.appendChild(o);}
+function veCL(){
+  const m=dsModel.find(x=>x.id===$("ss-model").value),cl=$("ss-cl");
+  cl.innerHTML="";
+  if(!m||!m.chat_luong||!m.chat_luong.length){cl.hidden=true;return;}
+  m.chat_luong.forEach(q=>themOpt(cl,q.id,"Chất lượng "+q.id+" ("+q.nhan+")"));
+  if(chon.chat_luong&&m.chat_luong.some(q=>q.id===chon.chat_luong))cl.value=chon.chat_luong;
+  cl.hidden=false;
+}
+function veModel(){
+  const s=$("ss-model");s.innerHTML="";
+  dsModel.forEach(m=>themOpt(s,m.id,m.nhan));
+  if(chon.model&&dsModel.some(m=>m.id===chon.model))s.value=chon.model;
+  veCL();
+}
+veModel();
+$("ss-tat").checked=!!chon.tat_may;
+$("ss-model").addEventListener("change",()=>{chon.model=$("ss-model").value;luuLS("dkm_ss",JSON.stringify(chon));veCL();});
+$("ss-cl").addEventListener("change",()=>{chon.chat_luong=$("ss-cl").value;luuLS("dkm_ss",JSON.stringify(chon));});
+$("ss-tat").addEventListener("change",()=>{chon.tat_may=$("ss-tat").checked;luuLS("dkm_ss",JSON.stringify(chon));});
+$("ss-tai").addEventListener("click",()=>gui("saysu_ds_model"));
+const laLinkDoc=v=>v.split(/\s+/).length===1&&v.includes("docs.google.com/document");
+const demKT=()=>{const v=$("ss-kb").value.trim();$("ss-dem").textContent=laLinkDoc(v)?"Link Google Docs – máy tính sẽ tự tải kịch bản (tài liệu cần để 'Bất kỳ ai có đường liên kết')":v.length.toLocaleString("vi-VN")+" ký tự";$("ss-loi").textContent="";};
+$("ss-kb").addEventListener("input",demKT);$("ss-ten").addEventListener("input",()=>$("ss-loi").textContent="");
+try{$("ss-kb").value=docLS("dkm_kb_nhap")||"";$("ss-ten").value=docLS("dkm_ten_nhap")||"";demKT();}catch(e){}
+$("ss-kb").addEventListener("change",()=>luuLS("dkm_kb_nhap",$("ss-kb").value));
+$("ss-ten").addEventListener("change",()=>luuLS("dkm_ten_nhap",$("ss-ten").value));
+
+$("ss-chay").addEventListener("click",async()=>{
+  const ten=$("ss-ten").value.trim(),kb=$("ss-kb").value.trim();
+  if(!ten){$("ss-loi").textContent="Nhập tên dự án trước.";return;}
+  if(kb.length<20){$("ss-loi").textContent="Dán kịch bản hoặc link Google Docs vào trước.";return;}
+  const m=dsModel.find(x=>x.id===$("ss-model").value)||dsModel[0];
+  const cl=$("ss-cl").hidden?"":$("ss-cl").value;
+  const tat=$("ss-tat").checked;
+  if(!confirm(`Bắt đầu làm "${ten}"?\nModel ảnh: ${m.nhan}${cl?" – chất lượng "+cl:""}\n${tat?"Xong sẽ TỰ TẮT MÁY.":"Xong không tắt máy."}`))return;
+  const lenh="saysu_lam "+JSON.stringify({ten,kich_ban:kb,model:m.id,chat_luong:cl,tat_may:tat});
+  await gui(lenh,ten);
+});
+
+/* ---------- CAPCUTEDIT ---------- */
+let chonCC={};try{chonCC=JSON.parse(docLS("dkm_cc")||"{}")||{};}catch(e){}
+$("cc-tat").checked=!!chonCC.tat_may;
+$("cc-tat").addEventListener("change",()=>{chonCC.tat_may=$("cc-tat").checked;luuLS("dkm_cc",JSON.stringify(chonCC));});
+const demCC=()=>{const v=$("cc-kb").value.trim();$("cc-dem").textContent=laLinkDoc(v)?"Link Google Docs – máy tính sẽ tự tải kịch bản (tài liệu cần để 'Bất kỳ ai có đường liên kết')":v.length.toLocaleString("vi-VN")+" ký tự";$("cc-loi").textContent="";};
+$("cc-kb").addEventListener("input",demCC);$("cc-ten").addEventListener("input",()=>$("cc-loi").textContent="");
+try{$("cc-kb").value=docLS("dkm_cc_kb")||"";$("cc-ten").value=docLS("dkm_cc_ten")||"";demCC();}catch(e){}
+$("cc-kb").addEventListener("change",()=>luuLS("dkm_cc_kb",$("cc-kb").value));
+$("cc-ten").addEventListener("change",()=>luuLS("dkm_cc_ten",$("cc-ten").value));
+$("cc-chay").addEventListener("click",async()=>{
+  const ten=$("cc-ten").value.trim(),kb=$("cc-kb").value.trim(),tat=$("cc-tat").checked;
+  if(!ten){$("cc-loi").textContent="Nhập tên dự án trước.";return;}
+  if(kb.length<20){$("cc-loi").textContent="Dán kịch bản hoặc link Google Docs vào trước.";return;}
+  if(!confirm(`CAPCUTEDIT: bắt đầu làm "${ten}"?\n${tat?"Xong sẽ TỰ TẮT MÁY.":"Xong không tắt máy."}`))return;
+  await gui("cce_lam "+JSON.stringify({ten,kich_ban:kb,tat_may:tat}),"CAPCUTEDIT – "+ten);
+});
+
+/* ---------- Kiểm tra máy ---------- */
+let choMay=null;
+async function lanCuoiThayMay(){
+  try{
+    const r=await fetch(`https://ntfy.sh/${ma}-kq/json?poll=1&since=24h`);
+    const dong=(await r.text()).trim().split("\n").filter(Boolean);
+    if(!dong.length)return "";
+    const t=JSON.parse(dong[dong.length-1]).time;
+    return new Date(t*1000).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});
+  }catch(e){return "";}
+}
+$("nut-kiem-tra").addEventListener("click",async()=>{
+  $("may-tt").className="may-tt";$("may-tt").textContent="Đang hỏi máy tính…";
+  clearTimeout(choMay);
+  choMay=setTimeout(async()=>{
+    const lc=await lanCuoiThayMay();
+    $("may-tt").className="may-tt tat";
+    $("may-tt").textContent="❌ Máy KHÔNG trả lời.\nCó thể máy đang TẮT, đang NGỦ, mất mạng, hoặc app Điều Khiển Máy chưa chạy."+(lc?"\nLần cuối máy trả lời: "+lc:"");
+    trangThai("loi","Máy không trả lời");
+  },15000);
+  await gui("kiem_tra_may\ntrang_thai","kiểm tra máy");
+});
+
 function batDau(){
   $("khung-ma").hidden=true;
   try{localStorage.setItem("dkm_ma",ma);}catch(e){}
   if(!location.hash.includes(ma))history.replaceState(null,"","#ma="+ma);
   ketNoi();
-  setTimeout(()=>gui("trang_thai"),800);
+  setTimeout(()=>$("nut-kiem-tra").click(),800);
+  if(!docLS("dkm_models"))setTimeout(()=>gui("saysu_ds_model"),2500);
 }
 $("luu-ma").addEventListener("click",()=>{
   const m=$("o-ma").value.trim().toLowerCase();
